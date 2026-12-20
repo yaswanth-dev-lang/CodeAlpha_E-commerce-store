@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — NovaMart</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="breadcrumb" id="productBreadcrumb">
+        <a href="../index.html">Home</a> / <a href="products.html">Shop</a> / <span>Loading...</span>
+      </div>
+
+      <div id="productDetailMount" class="mt-2">
+        <div class="d-flex align-center justify-center" style="padding:80px 0;"><div class="spinner"></div></div>
+      </div>
+
+      <!-- Customer Reviews -->
+      <section class="section">
+        <div class="card">
+          <h3 class="mb-2">Customer Reviews</h3>
+          <div id="reviewFormWrap" class="mb-3" style="padding-bottom:24px;border-bottom:1px solid var(--border-color);"></div>
+          <div id="reviewsList"></div>
+        </div>
+      </section>
+
+      <!-- Related Products -->
+      <section class="section-sm">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">You May Also Like</span>
+            <h2>Related Products</h2>
+          </div>
+        </div>
+        <div class="product-grid" id="relatedProducts"></div>
+      </section>
+
+      <!-- Recently Viewed -->
+      <section class="section-sm hidden" id="recentlyViewedSection">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Your History</span>
+            <h2>Recently Viewed</h2>
+          </div>
+        </div>
+        <div class="product-grid" id="recentlyViewedProducts"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart-service.js"></script>
+  <script src="../js/header.js"></script>
+  <script src="../js/product-detail.js"></script>
+</body>
+</html>

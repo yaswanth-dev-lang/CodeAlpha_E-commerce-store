@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — NovaMart</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="text-center mb-3">
+        <h2 style="margin-bottom:6px;">Welcome Back</h2>
+        <p class="text-muted" style="font-size:0.94rem;">Sign in to access your cart, wishlist, and orders.</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input id="email" type="email" class="form-control" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input id="password" type="password" class="form-control" required placeholder="••••••••" />
+        </div>
+        <div id="loginError" class="form-error hidden mb-2"></div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">Sign In</button>
+      </form>
+      <p class="text-center text-muted mt-3" style="font-size:0.9rem;">
+        Don't have an account? <a href="register.html" class="text-accent fw-600">Create one</a>
+      </p>
+      <div class="demo-creds">
+        <strong>Demo Customer Account:</strong><br/>
+        Email: <code>alex@novamart.com</code> · Password: <code>Demo1234!</code><br/>
+        <span style="display:inline-block;margin-top:6px;">Admin? <a href="admin.html" class="text-accent fw-600">Open Admin Console →</a></span>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/theme.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart-service.js"></script>
+  <script src="../js/header.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      try {
+        const res = await window.API.post('/auth/login', {
+          email: document.getElementById('email').value.trim(),
+          password: document.getElementById('password').value,
+        });
+        window.Auth.setSession(res.data.token, res.data.user);
+        await window.CartService.syncGuestToServer();
+        window.UI.toast('Welcome back!', 'success');
+        const redirect = new URLSearchParams(window.location.search).get('redirect');
+        window.location.href = redirect ? decodeURIComponent(redirect) : '../index.html';
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>
